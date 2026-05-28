@@ -8,6 +8,8 @@ import com.example.apiprueba.models.ProductoEntity;
 @Repository
 public interface ProductoRepositorio extends JpaRepository<ProductoEntity,Long> {
 	
+	ProductoEntity findByCodigo(String codigo);
+	
 	
 
 }

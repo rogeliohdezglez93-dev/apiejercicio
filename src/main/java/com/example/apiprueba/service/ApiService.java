@@ -31,9 +31,20 @@ public class ApiService {
 	
 	public ProductoEntity actualizarProducto(ProductoRequest request) {
 		
-		ProductoEntity product = new ProductoEntity(request.id(),request.ordenId(),request.codigo(),request.descripcion(),request.precio());
-		return repoProduct.save(product);
+		ProductoEntity product = repoProduct.findByCodigo(request.codigo());
+		if(product != null) {
+			product.setPrecio(request.precio());
+			return repoProduct.save(product);
+		}
+		return product;
 		
+		
+	}
+	
+	
+	public OrdeneEntity consultaOrden(Long id) {
+
+		return repoOrden.findById(id).orElse(null);
 		
 	}
 	

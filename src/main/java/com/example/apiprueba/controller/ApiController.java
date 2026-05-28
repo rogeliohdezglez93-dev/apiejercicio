@@ -2,6 +2,8 @@ package com.example.apiprueba.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -48,8 +50,26 @@ public class ApiController {
 		
 		log.info("servicio Put actualizar producto");
 		
+		
+		
 		ProductoEntity producto = service.actualizarProducto(requestProduct);
 		ApiResponse<ProductoEntity> resp = new ApiResponse("exito",true,producto);
+		
+		return resp;
+		
+	}
+	
+	
+	@GetMapping("/orden/consulta/{id}")
+	public ApiResponse<ProductoEntity> consultaOrden(@PathVariable("id") Long id) {
+		
+		
+		log.info("servicio GET consulta orden de compra");
+		
+		
+		
+		OrdeneEntity orden = service.consultaOrden(id);
+		ApiResponse<ProductoEntity> resp = new ApiResponse("exito",true,orden);
 		
 		return resp;
 		
