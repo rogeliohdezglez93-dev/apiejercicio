@@ -28,7 +28,9 @@ curl --location 'localhost:8080/login' \
     "password":"123"
 
 }'
-###########################################################33
+
+
+###########################################################
 EndPoint crear Orden
 curl --location 'localhost:8080/api/orden/crear' \
 --header 'Content-Type: application/json' \
@@ -42,7 +44,9 @@ curl --location 'localhost:8080/api/orden/crear' \
 
 
 }'
-###########################################################33
+
+
+###########################################################
 EndPoint Actualizar producto
 
 curl --location --request PUT 'localhost:8080/api/producto/update' \
@@ -55,7 +59,9 @@ curl --location --request PUT 'localhost:8080/api/producto/update' \
     "precio":99.99
 
 }'
-###########################################################33
+
+
+###########################################################
 EndPoint consultar Orden
 
 curl --location 'localhost:8080/api/orden/consulta/1' \
