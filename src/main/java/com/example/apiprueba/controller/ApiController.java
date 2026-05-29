@@ -33,11 +33,15 @@ public class ApiController {
 	@PostMapping("/orden/crear")
 	public ApiResponse<OrdeneEntity> crearOrden(@RequestBody OrdenRequest request) {
 		
+		long start = System.nanoTime();
 		
 		log.info("servicio Post crear producto");
 		
 		OrdeneEntity orden = service.crearOrden(request);
 		ApiResponse<OrdeneEntity> resp = new ApiResponse("exito",true,orden);
+		long end = System.nanoTime();
+        long durationMs = (end - start) / 1_000_000;
+        log.info("tiempo de ejecucion {} ms",durationMs);
 		
 		return resp;
 		
@@ -47,13 +51,16 @@ public class ApiController {
 	@PutMapping("/producto/update")
 	public ApiResponse<ProductoEntity> actualizarProducto(@RequestBody ProductoRequest requestProduct) {
 		
-		
+		long start = System.nanoTime();
 		log.info("servicio Put actualizar producto");
 		
 		
 		
 		ProductoEntity producto = service.actualizarProducto(requestProduct);
 		ApiResponse<ProductoEntity> resp = new ApiResponse("exito",true,producto);
+		long end = System.nanoTime();
+        long durationMs = (end - start) / 1_000_000;
+        log.info("tiempo de ejecucion {} ms",durationMs);
 		
 		return resp;
 		
@@ -63,13 +70,16 @@ public class ApiController {
 	@GetMapping("/orden/consulta/{id}")
 	public ApiResponse<ProductoEntity> consultaOrden(@PathVariable("id") Long id) {
 		
-		
+		long start = System.nanoTime();
 		log.info("servicio GET consulta orden de compra");
 		
 		
 		
 		OrdeneEntity orden = service.consultaOrden(id);
 		ApiResponse<ProductoEntity> resp = new ApiResponse("exito",true,orden);
+		long end = System.nanoTime();
+        long durationMs = (end - start) / 1_000_000;
+        log.info("tiempo de ejecucion {} ms",durationMs);
 		
 		return resp;
 		
